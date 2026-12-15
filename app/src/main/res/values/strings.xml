@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">定金助手</string>
+    <string name="accessibility_desc">在读到你确认后，自动完成还价页面上的固定点击；出现微信支付时立即停止并交还给你。</string>
+</resources>
