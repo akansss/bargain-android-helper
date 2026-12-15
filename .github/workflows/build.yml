@@ -17,11 +17,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install platform 34 and build-tools
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+        run: |
+          SDKROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMGR=""
+          for p in "$SDKROOT/cmdline-tools/latest/bin/sdkmanager" $(find "$SDKROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null); do
+            if [ -x "$p" ]; then SDKMGR="$p"; break; fi
+          done
+          if [ -z "$SDKMGR" ]; then echo "sdkmanager not found"; exit 1; fi
+          echo "Using sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" --licenses > /dev/null || true
+          "$SDKMGR" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
